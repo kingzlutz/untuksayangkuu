@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Untuk Sayangku | Kamu Nggak Sendirian ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fce4ec 0%, #ffe0b5 40%, #ffd9e8 100%);
+      background-attachment: fixed;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* efek bintik romantis */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255,180,180,0.35) 2px, transparent 2px);
+      background-size: 45px 45px;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Pemutar musik */
+    .music-player {
+      background: rgba(255,250,240,0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 80px;
+      padding: 12px 24px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,200,180,0.8);
+    }
+    .music-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      color: #b34e6b;
+    }
+    .music-info i {
+      font-size: 26px;
+      animation: pulseMusic 1.3s infinite;
+    }
+    @keyframes pulseMusic {
+      0%,100%{ opacity: 0.7; }
+      50%{ opacity: 1; transform: scale(1.05);}
+    }
+    .music-controls audio {
+      max-width: 250px;
+      height: 38px;
+      border-radius: 30px;
+    }
+    @media (max-width: 600px) {
+      .music-player { flex-direction: column; text-align: center; border-radius: 40px; }
+      .music-controls audio { max-width: 100%; }
+    }
+
+    /* Kartu pesan utama */
+    .love-card {
+      background: rgba(255, 252, 245, 0.95);
+      backdrop-filter: blur(4px);
+      border-radius: 48px;
+      padding: 40px 35px;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(233, 100, 120, 0.2);
+      margin-bottom: 45px;
+      border: 1px solid rgba(255, 215, 180, 0.8);
+    }
+
+    .message {
+      font-size: 17px;
+      line-height: 1.85;
+      color: #3a2a2a;
+      font-weight: 500;
+    }
+    .message p {
+      margin-bottom: 20px;
+    }
+    .message strong {
+      color: #d45a7a;
+      background: #fff0f0;
+      padding: 0 6px;
+      border-radius: 20px;
+    }
+    .signature {
+      text-align: right;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 2px dashed #ffcfc0;
+      font-style: italic;
+      font-size: 18px;
+      color: #c96f7e;
+      font-weight: 600;
+    }
+    .heart-pulse {
+      display: inline-block;
+      animation: pulse 1.5s infinite;
+      color: #e65c7b;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    /* SLIDER GALERI (geser geser) */
+    .slider-container {
+      background: rgba(255,240,235,0.6);
+      border-radius: 48px;
+      padding: 30px 20px;
+      margin: 30px 0;
+      backdrop-filter: blur(3px);
+    }
+    .slider-title {
+      text-align: center;
+      font-size: 30px;
+      font-weight: bold;
+      color: #b34e6b;
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .slider-wrapper {
+      position: relative;
+      max-width: 650px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 40px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+      background: #ffefea;
+    }
+    .slider {
+      display: flex;
+      transition: transform 0.45s ease-in-out;
+    }
+    .slide {
+      min-width: 100%;
+      box-sizing: border-box;
+    }
+    .slide img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .slide-caption {
+      text-align: center;
+      padding: 14px;
+      background: rgba(255,245,240,0.95);
+      color: #b34e6b;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(230, 90, 110, 0.75);
+      color: white;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 24px;
+      font-weight: bold;
+      transition: 0.2s;
+      z-index: 10;
+      backdrop-filter: blur(2px);
+    }
+    .slider-btn:hover {
+      background: #e85a7a;
+      transform: translateY(-50%) scale(1.07);
+    }
+    .btn-prev { left: 12px; }
+    .btn-next { right: 12px; }
+    .indicator {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 15px;
+      color: #c4748a;
+      font-weight: 600;
+    }
+    .dot-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: #e6bfb0;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .dot.active {
+      background: #e85a7a;
+      width: 26px;
+      border-radius: 10px;
+    }
+
+    /* Tombol balas wa */
+    .wa-button {
+      display: flex;
+      justify-content: center;
+      margin: 30px 0 25px;
+    }
+    .btn-wa {
+      background: #25D366;
+      color: white;
+      padding: 15px 36px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 22px rgba(37, 211, 102, 0.35);
+      transition: 0.25s;
+    }
+    .btn-wa:hover {
+      background: #20b859;
+      transform: scale(1.02);
+    }
+    .btn-wa i {
+      font-size: 28px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      color: #ac6f7e;
+      font-size: 14px;
+      margin-top: 25px;
+      border-top: 1px solid #f5cfc2;
+    }
+    
+    /* Floating Heart */
+    .float-heart {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #e85a7a;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      border: none;
+      animation: float 2s infinite ease;
+      z-index: 99;
+      transition: 0.2s;
+    }
+    .float-heart:hover {
+      background: #c94464;
+      transform: scale(1.06);
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0); }
+    }
+
+    @media (max-width: 550px) {
+      body { padding: 12px; }
+      .love-card { padding: 25px 18px; }
+      .message { font-size: 14.5px; }
+      .slider-title { font-size: 24px; }
+      .btn-wa { padding: 10px 22px; font-size: 15px; }
+      .float-heart { width: 50px; height: 50px; font-size: 26px; }
+      .slider-btn { width: 36px; height: 36px; font-size: 18px; }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+  <!-- Pemutar Lagu -->
+  <div class="music-player">
+    <div class="music-info">
+      <i class="fas fa-headphones"></i>
+      <span>🎵 Lagu Spesial Untuk Kamu 🎵</span>
+    </div>
+    <div class="music-controls">
+      <audio id="romanticSong" controls preload="auto">
+        <source src="https://mp3tourl.com/audio/1778040896007-e3be1f8c-5902-4421-9138-3366f87e4091.mp3" type="audio/mpeg">
+        Browser tidak support audio, tapi kamu tetap bisa nikmati lirik di hati ❤️
+      </audio>
+    </div>
+  </div>
+
+  <!-- KARTU PESAN LENGKAP (SEMUA KATA YANG KAMU MINTA) -->
+  <div class="love-card">
+    <div class="message">
+      <p>💗 <strong>haiii sayanggg...</strong> 💗</p>
+      <p>Aku tau mungkin sekarang mood kamu lagi nggak bagus ya? atau mungkin dunianya lagi jahat banget seharian ini sampe bikin energi kamu habis dan rasanya males buat ngapa-ngapain? Jujur, aku sedih liat kamu yang tiba-tiba jadi diem kayak gini, tapi aku mau kamu tau satu hal: <strong>nggak apa-apa kok</strong> kalau kamu lagi nggak mau ceria. Nggak apa-apa kalau kamu lagi pengen narik diri sebentar dari semuanya, termasuk dari aku.</p>
+      <p>🌙 Aku nggak bakal nanya 'kenapa' terus-terusan kalau kamu emang belum siap buat cerita. Aku juga nggak bakal marah kalau chat aku dibalas singkat atau bahkan nggak dibalas dulu buat sementara. Aku paham banget kalau ada kalanya kita cuma butuh waktu buat berdamai sama diri sendiri, tanpa harus pura-pura kuat di depan orang lain. <strong>Makasih ya udah tetep bertahan sampe detik ini</strong> meskipun suasananya lagi nggak enak banget buat kamu. Kamu itu hebat banget, dan aku bangga sama kamu karena udah berjuang sejauh ini.</p>
+      <p>☁️ Istirahat dulu ya, sayang. Kalau dunianya terlalu berisik, tutup telinga kamu sebentar. Kalau hatinya lagi sesak, nggak apa-apa buat ngerasa nggak oke. Jangan dipaksa buat senyum kalau emang lagi capek. <strong>Aku bakal tetep di sini, di tempat yang sama, nungguin kamu</strong> sampe mood kamu pelan-pelan balik lagi. Aku nggak akan ke mana-mana, aku bakal tetep jadi orang pertama yang dukung kamu gimanapun kondisi kamu sekarang. Nanti kalau kamu udah ngerasa lebih tenang, kalau kamu udah siap buat berbagi beban, aku selalu sedia buat jadi pendengar paling baik buat kamu. Atau kalau kamu cuma butuh ditemenin diem pun, aku mau kok.</p>
+      <p>🌸 Makasih ya udah hadir di hidup aku, makasih udah jadi manusia favoritku. Jangan lama-lama ya sedihnya, karena aku kangen banget liat <strong>senyum kamu yang paling manis itu</strong>.</p>
+      <p>✨ <strong>I love you so much, more than anything.</strong> Semangat ya dunianya aku, peluk jauh yang paling anget buat kamu! Pokoknya apapun yang terjadi, <strong>kamu nggak sendirian</strong> karena ada aku yang selalu sayang sama kamu... 💖</p>
+    </div>
+    <div class="signature">
+      <span class="heart-pulse">❤️</span> dari aku, yang paling sayang kamu <span class="heart-pulse">❤️</span>
+    </div>
+  </div>
+
+  <!-- GALERI FOTO SLIDER (geser-geser) -->
+  <div class="slider-container">
+    <div class="slider-title">
+      <span>📸</span> kenangan manis kita <span>💞</span>
+    </div>
+    <div class="slider-wrapper">
+      <button class="slider-btn btn-prev" id="prevBtn">❮</button>
+      <div class="slider" id="slider"></div>
+      <button class="slider-btn btn-next" id="nextBtn">❯</button>
+    </div>
+    <div class="indicator" id="slideIndicator"></div>
+    <div class="dot-container" id="dotContainer"></div>
+  </div>
+
+  <!-- Tombol Balas WhatsApp -->
+  <div class="wa-button">
+    <a href="https://wa.me/6289512593943?text=Hai%20sayang...%20Aku%20sudah%20baca%20pesanmu%20dan%20aku%20sangat%20tersentuh.%20Terima%20kasih%20selalu%20ada%20untukku.%20❤️" 
+       class="btn-wa" target="_blank">
+      <i class="fab fa-whatsapp"></i> Balas Pesan ke Aku 💬
+    </a>
+  </div>
+
+  <footer>
+    <i>❤️ untuk kamu yang paling berharga, selalu ingat aku sayang kamu ❤️</i><br>
+    <span class="heart-pulse">💗</span> every moment with you is magic <span class="heart-pulse">💗</span>
+  </footer>
+</div>
+
+<!-- Tombol floating heart -->
+<button class="float-heart" id="floatHeartBtn">
+  ❤️
+</button>
+
+<script>
+  // Daftar foto (direct image dari ImgBB yang sudah kamu berikan)
+  const imageUrls = [
+    "https://i.ibb.co.com/xtrKD7JQ/IMG-20260504-WA0044.jpg",
+    "https://i.ibb.co.com/sdJ7tJ3R/IMG-20260504-WA0038.jpg",
+    "https://i.ibb.co.com/Mk1RVzsW/IMG-20260504-WA0043.jpg",
+    "https://i.ibb.co.com/ch0Dhkrj/IMG-20260504-WA0042.jpg",
+    "https://i.ibb.co.com/ZpYp05kq/IMG-20260503-WA0050.jpg",
+    "https://i.ibb.co.com/Dg6W4KWX/IMG-20260430-WA0025.jpg",
+    "https://i.ibb.co.com/4Rn9Rsqj/IMG-20260429-WA0053.jpg",
+    "https://i.ibb.co.com/5xG20PC5/IMG-20260427-WA0004.jpg",
+    "https://i.ibb.co.com/m56GX5vV/IMG-20260427-WA0003.jpg",
+    "https://i.ibb.co.com/1JL3zJDP/IMG-20260427-WA0005.jpg",
+    "https://i.ibb.co.com/cKxKH4g6/IMG-20260427-WA0001.jpg",
+    "https://i.ibb.co.com/4H7Fqqq/IMG-20260427-WA0006.jpg",
+    "https://i.ibb.co.com/Xf8gYH7N/IMG-20260427-WA0002.jpg",
+    "https://i.ibb.co.com/0jrLNN6V/IMG-20260427-WA0000.jpg",
+    "https://i.ibb.co.com/5hF1Vr25/IMG-20260424-WA0018.jpg",
+    "https://i.ibb.co.com/LXpMT6MM/IMG-20260424-WA0017.jpg",
+    "https://i.ibb.co.com/v6gVSGC7/IMG-20260424-WA0019.jpg",
+    "https://i.ibb.co.com/7dmv2S0S/IMG-20260423-WA0016.jpg",
+    "https://i.ibb.co.com/C3TLvYpb/IMG-20260422-WA0032.jpg",
+    "https://i.ibb.co.com/XxVtJWRk/IMG-20260422-WA0034.jpg",
+    "https://i.ibb.co.com/Z6H3DwYh/IMG-20260422-WA0011.jpg",
+    "https://i.ibb.co.com/dwSv0qJ1/IMG-20260421-WA0018.jpg",
+    "https://i.ibb.co.com/nsMVmyr8/IMG-20260416-WA0001.jpg",
+    "https://i.ibb.co.com/jvdM87zF/IMG-20260416-WA0000.jpg",
+    "https://i.ibb.co.com/JWxxNT6b/IMG-20260414-WA0028.jpg"
+  ];
+
+  let currentIndex = 0;
+  const slider = document.getElementById('slider');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const slideIndicator = document.getElementById('slideIndicator');
+  const dotContainer = document.getElementById('dotContainer');
+
+  // Membangun slide
+  function buildSlider() {
+    slider.innerHTML = '';
+    imageUrls.forEach((url, idx) => {
+      const slideDiv = document.createElement('div');
+      slideDiv.className = 'slide';
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = `kenangan ${idx+1}`;
+      img.loading = 'lazy';
+      img.onerror = () => {
+        img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ffe0e7'/%3E%3Ctext x='50' y='55' font-size='40' text-anchor='middle' fill='%23e85a7a'%3E❤️%3C/text%3E%3C/svg%3E";
+        img.style.objectFit = 'contain';
+        img.style.background = '#fff0f0';
+      };
+      const caption = document.createElement('div');
+      caption.className = 'slide-caption';
+      caption.innerText = `💗 kenangan indah #${idx+1} 💗`;
+      slideDiv.appendChild(img);
+      slideDiv.appendChild(caption);
+      slider.appendChild(slideDiv);
+    });
+    updateSlider();
+    createDots();
+    updateIndicator();
+  }
+
+  function updateSlider() {
+    if (!slider) return;
+    slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+    updateDotsActive();
+    updateIndicator();
+  }
+
+  function updateIndicator() {
+    slideIndicator.innerText = `✨ ${currentIndex+1} dari ${imageUrls.length} kenangan ✨`;
+  }
+
+  function createDots() {
+    dotContainer.innerHTML = '';
+    imageUrls.forEach((_, idx) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (idx === currentIndex) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        currentIndex = idx;
+        updateSlider();
+      });
+      dotContainer.appendChild(dot);
+    });
+  }
+
+  function updateDotsActive() {
+    const dots = document.querySelectorAll('.dot');
+    dots.forEach((dot, idx) => {
+      if (idx === currentIndex) dot.classList.add('active');
+      else dot.classList.remove('active');
+    });
+  }
+
+  prevBtn.addEventListener('click', () => {
+    if (currentIndex > 0) currentIndex--;
+    else currentIndex = imageUrls.length - 1;
+    updateSlider();
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (currentIndex < imageUrls.length - 1) currentIndex++;
+    else currentIndex = 0;
+    updateSlider();
+  });
+
+  window.addEventListener('resize', () => updateSlider());
+
+  // Floating heart + efek pesan & animasi
+  const floatBtn = document.getElementById('floatHeartBtn');
+  floatBtn.addEventListener('click', () => {
+    alert("💖 Peluk hangat dari aku! Kamu nggak sendirian. Aku selalu sayang kamu 💖");
+    for (let i = 0; i < 20; i++) {
+      const heartSpan = document.createElement('i');
+      heartSpan.className = 'fas fa-heart';
+      heartSpan.style.position = 'fixed';
+      heartSpan.style.bottom = '30px';
+      heartSpan.style.left = Math.random() * window.innerWidth + 'px';
+      heartSpan.style.color = ['#e85a7a', '#ff8aa8', '#f05b7c'][Math.floor(Math.random() * 3)];
+      heartSpan.style.fontSize = (Math.random() * 20 + 14) + 'px';
+      heartSpan.style.pointerEvents = 'none';
+      heartSpan.style.zIndex = '999';
+      heartSpan.style.transition = 'all 1.2s ease-out';
+      document.body.appendChild(heartSpan);
+      setTimeout(() => {
+        heartSpan.style.transform = `translateY(-150px) rotate(${Math.random() * 30 - 15}deg)`;
+        heartSpan.style.opacity = '0';
+      }, 10);
+      setTimeout(() => heartSpan.remove(), 1300);
+    }
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    buildSlider();
+    const audio = document.getElementById('romanticSong');
+    if (audio) audio.volume = 0.6;
+  });
+</script>
+</body>
+</html>
